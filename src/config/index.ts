@@ -5,6 +5,7 @@ type ServerConfig = {
   DATABASE_URL: string;
   JWT_SECRET: string;
   JWT_EXPIRES_IN: string;
+  REDIS_SERVER_URL: string;
 };
 
 function loadEnv() {
@@ -19,4 +20,5 @@ export const serverConfig: ServerConfig = {
   DATABASE_URL: process.env.DATABASE_URL || "",
   JWT_SECRET: process.env.JWT_SECRET || "supersecret",
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || "1d",
+  REDIS_SERVER_URL: process.env.REDIS_SERVER_URL || "redis://localhost:6379",
 };
