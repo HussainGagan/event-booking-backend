@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm";
 import { db } from "../db";
 import { events } from "../db/schema";
 import { NotFoundError, ForbiddenError } from "../utils/errors/app.error";
+import { eventNotificationQueue } from "../queues/event.queue";
 
 type CreateEventInput = {
   name: string;
@@ -64,6 +65,14 @@ export class EventService {
       .set(updateData)
       .where(eq(events.id, id))
       .returning();
+
+    // Queue notification job for customers who booked this event
+    // Note: customerEmails will be populated from bookings table once implemented
+    await eventNotificationQueue.add("event-updated", {
+      eventId: updated.id,
+      eventName: updated.name,
+      customerEmails: [], // Will be populated from bookings
+    });
 
     return updated;
   }

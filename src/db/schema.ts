@@ -41,3 +41,27 @@ export const events = pgTable("events", {
     .$onUpdate(() => new Date())
     .notNull(),
 });
+
+export const bookingStatusEnum = pgEnum("booking_status", [
+  "pending",
+  "confirmed",
+  "cancelled",
+]);
+
+export const bookings = pgTable("bookings", {
+  id: serial("id").primaryKey(),
+  eventId: integer("event_id")
+    .notNull()
+    .references(() => events.id),
+  customerId: integer("customer_id")
+    .notNull()
+    .references(() => users.id),
+  quantity: integer("quantity").notNull(),
+  totalPrice: decimal("total_price", { precision: 10, scale: 2 }).notNull(),
+  status: bookingStatusEnum("status").notNull().default("pending"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .$onUpdate(() => new Date())
+    .notNull(),
+});

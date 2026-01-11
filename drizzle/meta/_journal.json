@@ -15,6 +15,13 @@
       "when": 1768112111738,
       "tag": "0001_wakeful_ikaris",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1768114914596,
+      "tag": "0002_milky_thena",
+      "breakpoints": true
     }
   ]
 }
