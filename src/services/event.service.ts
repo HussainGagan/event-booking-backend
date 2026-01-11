@@ -66,12 +66,11 @@ export class EventService {
       .where(eq(events.id, id))
       .returning();
 
-    // Queue notification job for customers who booked this event
-    // Note: customerEmails will be populated from bookings table once implemented
+    const updatedFields = Object.keys(data).join(", ");
     await eventNotificationQueue.add("event-updated", {
       eventId: updated.id,
       eventName: updated.name,
-      customerEmails: [], // Will be populated from bookings
+      message: `Event "${updated.name}" has been updated. Changed: ${updatedFields}`,
     });
 
     return updated;
